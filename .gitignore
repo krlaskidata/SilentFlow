@@ -56,7 +56,6 @@ artifacts/
 *_h.h
 *.ilk
 *.meta
-.env
 *.obj
 *.iobj
 *.pch

@@ -1,3 +1,18 @@
+:root {
+  --bg: #1c1c1e;
+  --bg-elevated: #242426;
+  --bg-elevated-2: #2e2e31;
+  --bg-input: #28282b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f2f2f5;
+  --text-muted: #9a9aa2;
+  --text-faint: #6b6b74;
+  --purple: #8b7bf7;
+  --purple-light: #b4a9ff;
+  --purple-glow: rgba(139, 123, 247, 0.45);
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -6,28 +21,37 @@
 
 html, body {
   height: 100%;
-  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
   font-size: 15px;
-  background: #0d0d12;
-  color: #e2e2f0;
+  background: var(--bg);
+  color: var(--text);
 }
 
 /* === Header === */
 
 .header {
-  background: #13131c;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(36, 36, 38, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
   padding: 16px 32px;
   display: flex;
   align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .header .title {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.08em;
+  color: var(--text);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  background: linear-gradient(90deg, var(--text) 40%, var(--purple-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* === Page layout === */
@@ -42,84 +66,94 @@ html, body {
 }
 
 .container {
-  background: #13131c;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
+  background: linear-gradient(165deg, var(--bg-elevated), var(--bg-elevated-2));
+  border: 1px solid var(--border);
+  border-radius: 24px;
   padding: 32px 30px;
   width: 100%;
   max-width: 660px;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 /* === Form === */
 
 form {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 
 form input[type="text"],
 form input:not([type]) {
   flex: 1 1 260px;
-  padding: 10px 14px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-size: 0.92rem;
-  color: #e2e2f0;
-  background: #0d0d12;
-  transition: border-color 0.2s, background 0.2s;
+  color: var(--text);
+  background: var(--bg-input);
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
   outline: none;
 }
 
 form input::placeholder {
-  color: #4a4a62;
+  color: var(--text-faint);
 }
 
 form input:focus {
-  border-color: #6c5ce7;
-  background: #0f0f16;
+  border-color: var(--purple);
+  background: var(--bg-elevated-2);
+  box-shadow: 0 0 0 4px rgba(139, 123, 247, 0.15);
 }
 
 form select {
-  padding: 10px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
   font-size: 0.92rem;
-  background: #0d0d12;
-  color: #e2e2f0;
+  background: var(--bg-input);
+  color: var(--text);
   cursor: pointer;
   outline: none;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 form select:focus {
-  border-color: #6c5ce7;
+  border-color: var(--purple);
+  box-shadow: 0 0 0 4px rgba(139, 123, 247, 0.15);
 }
 
 form select option {
-  background: #13131c;
+  background: var(--bg-elevated);
 }
 
 form button[type="submit"] {
-  padding: 10px 22px;
-  background: #6c5ce7;
+  padding: 12px 26px;
+  background: linear-gradient(135deg, var(--purple), #6a5cf0);
   color: #fff;
   font-size: 0.92rem;
   font-weight: 600;
   border: none;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s, opacity 0.2s;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s;
   white-space: nowrap;
+  box-shadow: 0 8px 20px -6px var(--purple-glow);
 }
 
 form button[type="submit"]:hover:not(:disabled) {
-  background: #7d6ff0;
+  transform: translateY(-1px) scale(1.02);
+  box-shadow: 0 10px 26px -6px var(--purple-glow);
+}
+
+form button[type="submit"]:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
 }
 
 form button[type="submit"]:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 /* === Progress bar === */
@@ -127,6 +161,7 @@ form button[type="submit"]:disabled {
 .progress-container {
   margin-top: 20px;
   background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
   border-radius: 999px;
   height: 24px;
   overflow: hidden;
@@ -134,7 +169,8 @@ form button[type="submit"]:disabled {
 
 .progress-bar {
   height: 100%;
-  background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+  background: linear-gradient(90deg, #6a5cf0, var(--purple-light));
+  box-shadow: 0 0 16px var(--purple-glow);
   border-radius: 999px;
   min-width: 36px;
   display: flex;
@@ -150,20 +186,20 @@ form button[type="submit"]:disabled {
 
 .result {
   margin-top: 16px;
-  padding: 12px 16px;
-  background: rgba(74, 222, 128, 0.07);
-  border: 1px solid rgba(74, 222, 128, 0.2);
-  border-radius: 8px;
+  padding: 12px 18px;
+  background: rgba(74, 222, 128, 0.08);
+  border: 1px solid rgba(74, 222, 128, 0.22);
+  border-radius: 16px;
   color: #4ade80;
   font-weight: 500;
 }
 
 .error {
   margin-top: 16px;
-  padding: 12px 16px;
-  background: rgba(248, 113, 113, 0.07);
-  border: 1px solid rgba(248, 113, 113, 0.2);
-  border-radius: 8px;
+  padding: 12px 18px;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.22);
+  border-radius: 16px;
   color: #f87171;
   font-weight: 500;
   white-space: pre-wrap;
@@ -173,7 +209,7 @@ form button[type="submit"]:disabled {
 .status-hint {
   margin-top: 8px;
   font-size: 0.8rem;
-  color: #6c5ce7;
+  color: var(--purple-light);
   font-style: italic;
 }
 
@@ -182,7 +218,7 @@ form button[type="submit"]:disabled {
 .update-bar {
   margin-top: 24px;
   padding-top: 18px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 10px;
@@ -190,21 +226,22 @@ form button[type="submit"]:disabled {
 }
 
 .btn-update {
-  padding: 7px 14px;
-  background: transparent;
-  color: #a29bfe;
+  padding: 8px 18px;
+  background: rgba(139, 123, 247, 0.08);
+  color: var(--purple-light);
   font-size: 0.83rem;
   font-weight: 600;
-  border: 1px solid rgba(162, 155, 254, 0.25);
-  border-radius: 8px;
+  border: 1px solid rgba(139, 123, 247, 0.25);
+  border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
   white-space: nowrap;
 }
 
 .btn-update:hover:not(:disabled) {
-  background: rgba(162, 155, 254, 0.08);
-  border-color: #a29bfe;
+  background: rgba(139, 123, 247, 0.16);
+  border-color: var(--purple-light);
+  transform: translateY(-1px);
 }
 
 .btn-update:disabled {
@@ -214,7 +251,7 @@ form button[type="submit"]:disabled {
 
 .update-msg {
   font-size: 0.8rem;
-  color: #666680;
+  color: var(--text-muted);
   white-space: pre-wrap;
   word-break: break-word;
   flex: 1;
@@ -230,19 +267,7 @@ form button[type="submit"]:disabled {
 
 .disclaimer {
   font-size: 0.76rem;
-  color: #3a3a52;
-}
-
-.author-link {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #6c5ce7;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.author-link:hover {
-  color: #a29bfe;
+  color: var(--text-faint);
 }
 
 .download-link {
@@ -250,21 +275,22 @@ form button[type="submit"]:disabled {
   align-items: center;
   gap: 8px;
   margin-top: 10px;
-  padding: 9px 14px;
-  background: rgba(108, 92, 231, 0.08);
-  border: 1px solid rgba(108, 92, 231, 0.25);
-  border-radius: 8px;
-  color: #a29bfe;
+  padding: 10px 18px;
+  background: rgba(139, 123, 247, 0.1);
+  border: 1px solid rgba(139, 123, 247, 0.28);
+  border-radius: 999px;
+  color: var(--purple-light);
   font-weight: 600;
   font-size: 0.86rem;
   text-decoration: none;
   word-break: break-all;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
 }
 
 .download-link:hover {
-  background: rgba(108, 92, 231, 0.15);
-  border-color: #6c5ce7;
+  background: rgba(139, 123, 247, 0.18);
+  border-color: var(--purple);
+  transform: translateY(-1px);
 }
 
 /* === Login === */
@@ -274,33 +300,54 @@ form button[type="submit"]:disabled {
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: #0d0d12;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(139, 123, 247, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(139, 123, 247, 0.08), transparent 45%),
+    var(--bg);
 }
 
 .login-box {
-  background: #13131c;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 16px;
+  background: linear-gradient(165deg, var(--bg-elevated), var(--bg-elevated-2));
+  border: 1px solid var(--border);
+  border-radius: 24px;
   padding: 40px 36px;
   width: 100%;
   max-width: 360px;
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.03);
 }
 
 .login-title {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 28px;
+  background: linear-gradient(90deg, var(--text) 40%, var(--purple-light));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-box form {
+  flex-direction: column;
+}
+
+.login-box form input {
+  width: 100%;
+}
+
+.login-box form button[type="submit"] {
+  width: 100%;
+  padding: 12px 22px;
 }
 
 .login-error {
   margin-top: 14px;
-  padding: 10px 14px;
+  padding: 10px 16px;
   background: rgba(248, 113, 113, 0.08);
-  border: 1px solid rgba(248, 113, 113, 0.2);
-  border-radius: 8px;
+  border: 1px solid rgba(248, 113, 113, 0.22);
+  border-radius: 16px;
   color: #f87171;
   font-size: 0.88rem;
 }
@@ -314,7 +361,7 @@ form button[type="submit"]:disabled {
 .btn-logout {
   font-size: 0.8rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--text-muted);
   background: transparent;
   border: none;
   cursor: pointer;
@@ -323,32 +370,7 @@ form button[type="submit"]:disabled {
 }
 
 .btn-logout:hover {
-  color: rgba(255, 255, 255, 0.8);
-}
-
-/* === Steam Profile Link === */
-
-.steam-profile-link {
-  margin-top: 20px;
-  display: inline-block;
-  border-radius: 12px;
-  overflow: hidden;
-  transition: transform 0.2s, filter 0.2s;
-  padding: 8px;
-  background: rgba(108, 92, 231, 0.1);
-  border: 1px solid rgba(108, 92, 231, 0.25);
-}
-
-.steam-profile-link img {
-  display: block;
-  max-width: 540px;
-  height: auto;
-  border-radius: 8px;
-}
-
-.steam-profile-link:hover {
-  transform: scale(1.08);
-  filter: brightness(1.15);
+  color: var(--text);
 }
 
 /* === Responsive === */
