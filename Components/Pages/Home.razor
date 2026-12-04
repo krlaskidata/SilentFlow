@@ -8,7 +8,6 @@
 
 <div class="main">
     <DownloadContainer ClientIp="@_clientIp" Placeholder="YouTube, Instagram, Facebook, TikTok URL..." @ref="_container1" />
-    <DownloadContainer ClientIp="@_clientIp" Placeholder="Externen URL eingeben..." @ref="_container2" />
 
     <div class="update-bar">
         <button class="btn-update" @onclick="ResetAll">Zurücksetzen</button>
@@ -28,7 +27,6 @@
     private string updateMessage = string.Empty;
 
     private DownloadContainer _container1 = default!;
-    private DownloadContainer _container2 = default!;
 
     protected override void OnInitialized()
     {
@@ -50,7 +48,7 @@
 
     private async Task ResetAll()
     {
-        await Task.WhenAll(_container1.ResetAsync(), _container2.ResetAsync());
+        await _container1.ResetAsync();
         updateMessage = string.Empty;
         await InvokeAsync(StateHasChanged);
     }
