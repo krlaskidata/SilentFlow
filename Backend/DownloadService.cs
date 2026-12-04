@@ -401,4 +401,3 @@ public record DownloadResult(bool Success, string Message, string DownloadDirect
     public static DownloadResult Failed(string message) =>
         new(false, message, string.Empty, 0, false, []);
 }
-
